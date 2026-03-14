@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cisplatin Answer Guide</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { box-sizing: border-box; }
+    .font-heading { font-family: 'DM Serif Display', Georgia, serif; }
+    .font-body { font-family: 'Source Sans 3', sans-serif; }
+
+    .molecule-bg {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(45,212,191,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(99,102,241,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(251,191,36,0.04) 0%, transparent 60%);
+    }
+
+    .tab-btn {
+      padding: 12px 16px;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      font-size: 14px;
+      background: transparent;
+      border: none;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      border-bottom-color: currentColor;
+    }
+    .tab-btn:hover {
+      opacity: 0.8;
+    }
+
+    .tabs-wrapper {
+      border-bottom: 2px solid #e2e8f0;
+      overflow-x: auto;
+      display: flex;
+      gap: 0;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeInUp 0.4s ease;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    .answer-box {
+      background: rgba(255,255,255,0.7);
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 4px solid;
+      margin: 16px 0;
+      line-height: 1.7;
+    }
+
+    .answer-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .answer-text {
+      font-size: 14px;
+      color: #334155;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in { animation: fadeInUp 0.5s ease forwards; opacity: 0; }
+
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: opacity 0.3s, transform 0.3s;
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+      border: none;
+      z-index: 50;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 640px) {
+      .tab-btn { padding: 10px 12px; font-size: 13px; }
+      .answer-box { padding: 12px; margin: 12px 0; }
+      .answer-text { font-size: 13px; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="h-full w-full overflow-auto molecule-bg" style="background-color: #f8fafb;">
+   <header class="w-full py-8 px-4 sm:px-8 border-b" style="border-color: #e2e8f0; background: rgba(255,255,255,0.9);">
+    <div class="max-w-5xl mx-auto animate-in" style="animation-delay: 0.05s;">
+     <div class="flex items-center gap-3 mb-2">
+      <div id="icon-box" class="w-11 h-11 rounded-xl flex items-center justify-center" style="background-color: #0f766e;"><i data-lucide="book-open" style="width:22px;height:22px;color:white;"></i>
+      </div>
+      <div>
+       <p id="group-label" class="text-xs font-semibold tracking-widest uppercase" style="color: #0f766e;">Nhóm 2</p>
+       <h1 id="main-title" class="font-heading text-2xl sm:text-3xl" style="color: #1e293b;">Hướng dẫn trả lời Cisplatin</h1>
+      </div>
+     </div>
+     <p class="mt-3 text-sm leading-relaxed max-w-2xl" style="color: #64748b;">Bộ câu trả lời chi tiết cho 31 câu hỏi nghiên cứu — Chọn tab chủ đề để xem đáp án từng phần.</p>
+    </div>
+   </header>
+   <main class="w-full px-4 sm:px-8 pb-16">
+    <div class="max-w-5xl mx-auto"><!-- TABS NAVIGATION -->
+     <div class="tabs-wrapper mt-6 animate-in" style="animation-delay: 0.1s;"><button class="tab-btn active" data-tab="intro" style="color: #0f766e;">📋 Tổng quan</button> <button class="tab-btn" data-tab="chemical" style="color: #7c3aed;">🧪 Hóa học</button> <button class="tab-btn" data-tab="mechanism" style="color: #dc2626;">⚡ Cơ chế</button> <button class="tab-btn" data-tab="cellular" style="color: #ea580c;">🔬 Tế bào</button> <button class="tab-btn" data-tab="resistance" style="color: #b91c1c;">🛡️ Kháng thuốc</button> <button class="tab-btn" data-tab="sideeffects" style="color: #ca8a04;">⚠️ Tác dụng phụ</button> <button class="tab-btn" data-tab="future" style="color: #2563eb;">🚀 Tương lai</button> <button class="tab-btn" data-tab="discussion" style="color: #0891b2;">💬 Thảo luận</button>
+     </div><!-- TAB CONTENTS -->
+     <div class="mt-6"><!-- INTRO -->
+      <div id="intro" class="tab-content active">
+       <div class="animate-in" style="animation-delay: 0.15s;">
+        <h2 class="font-heading text-2xl mb-4" style="color: #0f766e;">Introduction – Tổng quan về Cisplatin</h2>
+        <div class="answer-box" style="border-left-color: #0f766e;">
+         <div class="answer-title" style="color: #0f766e;">
+          1. Cisplatin là gì?
+         </div>
+         <div class="answer-text">
+          Cisplatin (cis-diamminedichloroplatinum II) là một hợp chất hóa học chứa kim loại platinum. Nó là một thuốc hóa trị được sử dụng rộng rãi trong điều trị ung thư. Cisplatin được coi là một trong những phát triển quan trọng nhất trong lịch sử hóa trị ung thư hiện đại.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #0f766e;">
+         <div class="answer-title" style="color: #0f766e;">
+          2. Cisplatin được sử dụng trong điều trị những loại ung thư nào?
+         </div>
+         <div class="answer-text">
+          Cisplatin được sử dụng để điều trị nhiều loại ung thư bao gồm: ung thư buồng trứng, ung thư tinh hoàn, ung thư bàng quang, ung thư phổi không phải tế bào nhỏ, ung thư vòm họng, ung thư đầu cổ, ung thư dạ dày, ung thư thực quản, và các loại ung thư khác. Nó thường được dùng trong liệu pháp kết hợp với các thuốc hóa trị khác.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #0f766e;">
+         <div class="answer-title" style="color: #0f766e;">
+          3. Tại sao cisplatin được xem là một trong những thuốc hóa trị quan trọng nhất?
+         </div>
+         <div class="answer-text">
+          Cisplatin rất quan trọng vì: (1) Nó có hiệu quả cao trong việc tiêu diệt các tế bào ung thư; (2) Nó hoạt động trên nhiều loại ung thư khác nhau; (3) Tỷ lệ đáp ứng điều trị tốt, đặc biệt là trong ung thư tinh hoàn; (4) Nó được sử dụng như một tiêu chuẩn vàng trong nhiều phác đồ điều trị; (5) Sự phát triển của nó đã dẫn đến các thuốc platinum khác hiệu quả hơn.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #0f766e;">
+         <div class="answer-title" style="color: #0f766e;">
+          4. Cisplatin thuộc nhóm thuốc chống ung thư nào?
+         </div>
+         <div class="answer-text">
+          Cisplatin thuộc nhóm thuốc gọi là "Chất liên kết" hoặc "Tác nhân liên kết chéo DNA" (DNA crosslinking agents). Cụ thể hơn, nó được phân loại như một "Tác nhân alkylating-như" hoặc "Phức chất kim loại nặng". Nó cũng có thể được coi là thuốc hoạt động trên giai đoạn không phụ thuộc của chu kỳ tế bào (non-phase specific).
+         </div>
+        </div>
+       </div>
+      </div><!-- CHEMICAL PROPERTIES -->
+      <div id="chemical" class="tab-content">
+       <div class="animate-in" style="animation-delay: 0.15s;">
+        <h2 class="font-heading text-2xl mb-4" style="color: #7c3aed;">Chemical Properties – Tính chất hóa học</h2>
+        <div class="answer-box" style="border-left-color: #7c3aed;">
+         <div class="answer-title" style="color: #7c3aed;">
+          5. Công thức hóa học và cấu trúc phân tử của cisplatin là gì?
+         </div>
+         <div class="answer-text">
+          Công thức phân tử của cisplatin là: PtCl₂(NH₃)₂ hoặc viết đầy đủ hơn là cis-[Pt(NH₃)₂Cl₂]. Cấu trúc phân tử có hình học vuông phẳng (square planar geometry) với nguyên tử platinum ở trung tâm, hai linh kiện ammonia (NH₃) ở vị trí cis (cùng một bên), và hai ion chloride (Cl⁻) ở vị trí cis. Kim loại platinum ở trạng thái oxi hóa +2.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #7c3aed;">
+         <div class="answer-title" style="color: #7c3aed;">
+          6. Tại sao cấu trúc cis của phân tử lại quan trọng đối với hoạt tính chống ung thư?
+         </div>
+         <div class="answer-text">
+          Cấu trúc "cis" (hai ligand ở cùng một bên) rất quan trọng vì nó cho phép cisplatin tạo liên kết chéo với các bases liên tiếp trên cùng một sợi DNA (intrastrand crosslinks). Trong khi đó, phân tử đẳng phân "trans" không có hoạt tính chống ung thư vì nó không thể hình thành những liên kết này một cách hiệu quả. Cấu trúc cis là cần thiết cho việc kích hoạt các cơ chế xử lý DNA sai lệch dẫn đến apoptosis.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #7c3aed;">
+         <div class="answer-title" style="color: #7c3aed;">
+          7. Cisplatin được tổng hợp hoặc phát triển như thế nào trong lịch sử nghiên cứu thuốc?
+         </div>
+         <div class="answer-text">
+          Cisplatin được phát hiện năm 1845 bởi Michele Peyrone. Tuy nhiên, hoạt tính chống ung thư của nó không được phát hiện cho đến năm 1965 bởi Barnett Rosenberg, người đã quan sát rằng các ion platinum gây ra liệt tế bào ở vi khuẩn E. coli. Năm 1978, cisplatin được FDA phê duyệt để sử dụng lâm sàng ở Mỹ. Từ đó, nó đã trở thành một thành phần quan trọng trong hóa trị ung thư hiện đại.
+         </div>
+        </div>
+       </div>
+      </div><!-- MECHANISM OF ACTION -->
+      <div id="mechanism" class="tab-content">
+       <div class="animate-in" style="animation-delay: 0.15s;">
+        <h2 class="font-heading text-2xl mb-4" style="color: #dc2626;">Mechanism of Action – Cơ chế tác động</h2>
+        <div class="answer-box" style="border-left-color: #dc2626;">
+         <div class="answer-title" style="color: #dc2626;">
+          8. Các bước chính trong cơ chế tác động của cisplatin là gì?
+         </div>
+         <div class="answer-text">
+          Các bước chính: (1) Vào tế bào thông qua các channel vận chuyển; (2) Aquation (hoạt hóa trong môi trường tế bào); (3) Liên kết với DNA; (4) Hình thành liên kết chéo (crosslinks); (5) Tạo ra các tổn thương DNA; (6) Kích hoạt các cơ chế kiểm soát tế bào; (7) Dẫn đến apoptosis (chết tế bào).
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #dc2626;">
+         <div class="answer-title" style="color: #dc2626;">
+          9. Cisplatin đi vào tế bào ung thư bằng cách nào?
+         </div>
+         <div class="answer-text">
+          Cisplatin đi vào tế bào thông qua các cơ chế vận chuyển khác nhau, chủ yếu là: (1) Quá trình khuếch tán thụ động qua màng tế bào; (2) Thông qua các kênh vận chuyển ion, đặc biệt là những kênh liên quan đến copper (OCT - organic cation transporters); (3) Thông qua quá trình endocytosis. Việc vào được tế bào là một yếu tố quan trọng - nếu tế bào hạn chế sự vào của cisplatin, nó sẽ kháng thuốc.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #dc2626;">
+         <div class="answer-title" style="color: #dc2626;">
+          10. Quá trình aquation (hoạt hóa trong tế bào) là gì?
+         </div>
+         <div class="answer-text">
+          Aquation là quá trình nước (H₂O) thay thế các ligand chloride (Cl⁻) trên cisplatin. Điều này xảy ra vì nồng độ chloride bên trong tế bào thấp hơn bên ngoài. Quá trình này tạo ra các hợp chất [Pt(NH₃)₂Cl(H₂O)]⁺ và cuối cùng là [Pt(NH₃)₂(H₂O)₂]²⁺. Những species này được hoạt hóa hơn và có khả năng tương tác mạnh mẽ hơn với DNA.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #dc2626;">
+         <div class="answer-title" style="color: #dc2626;">
+          11. Cisplatin liên kết với DNA như thế nào?
+         </div>
+         <div class="answer-text">
+          Sau khi hoạt hóa, cisplatin liên kết với các atom nitơ (N7) của các base guanine (G) trong DNA. Liên kết đầu tiên xảy ra nhanh (trong vài phút), tạo ra một complex mono-adduct. Sau đó, ammonia còn lại thay thế bằng một guanine khác gần đó, tạo ra liên kết chéo (crosslink). Cisplatin thích liên kết với các cặp GG (guanine-guanine liên tiếp) nhất, sau đó là AG (adenine-guanine).
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #dc2626;">
+         <div class="answer-title" style="color: #dc2626;">
+          12. DNA crosslink là gì và tại sao nó gây hại cho tế bào?
+         </div>
+         <div class="answer-text">
+          DNA crosslink là liên kết hóa học giữa hai vị trí khác nhau trên DNA - thường là giữa hai guanine trên cùng một sợi DNA (intrastrand crosslink). Nó gây hại vì: (1) Nó làm biến dạng cấu trúc xoắn kép của DNA; (2) Nó ngăn cản RNA polymerase và DNA polymerase hoạt động; (3) Nó kích hoạt các cơ chế nhận diện tổn thương DNA; (4) Nó gây khó khăn cho quá trình sao chép DNA; (5) Nó dẫn đến tắc gen (gene silencing).
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #dc2626;">
+         <div class="answer-title" style="color: #dc2626;">
+          13. Việc liên kết với DNA ảnh hưởng đến quá trình replication và transcription như thế nào?
+         </div>
+         <div class="answer-text">
+          Liên kết crosslink của cisplatin với DNA có những tác dụng sau: (1) Ngăn cản DNA polymerase di chuyển dọc theo chuỗi DNA, làm dừng replication; (2) Ngăn cản RNA polymerase đọc DNA, làm dừng transcription và sản xuất mRNA; (3) Gây ra những sai lệch trong quá trình sao chép; (4) Dẫn đến các mutagen không được sửa chữa; (5) Cuối cùng gây tổn thương không thể sửa chữa được dẫn đến chết tế bào.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #dc2626;">
+         <div class="answer-title" style="color: #dc2626;">
+          14. Cơ chế này dẫn đến apoptosis (chết tế bào theo chương trình) như thế nào?
+         </div>
+         <div class="answer-text">
+          Khi cisplatin tạo liên kết crosslink, nó kích hoạt: (1) Các cơ chế nhận diện tổn thương DNA (DNA damage checkpoints); (2) p53 được kích hoạt (protein "bảo vệ gen"); (3) Tế bào dừng chu kỳ ở giai đoạn G1 hoặc G2; (4) Nếu tổn thương không thể sửa chữa, p53 kích hoạt apoptosis; (5) Các caspases được kích hoạt; (6) DNA bị phân mảnh; (7) Tế bào chết theo chu trình apoptosis (chết tế bào lập trình). Quá trình này là "tự tử" được kiểm soát của tế bào.
+         </div>
+        </div>
+       </div>
+      </div><!-- CELLULAR RESPONSE -->
+      <div id="cellular" class="tab-content">
+       <div class="animate-in" style="animation-delay: 0.15s;">
+        <h2 class="font-heading text-2xl mb-4" style="color: #ea580c;">Cellular Response – Phản ứng của tế bào</h2>
+        <div class="answer-box" style="border-left-color: #ea580c;">
+         <div class="answer-title" style="color: #ea580c;">
+          15. Sau khi DNA bị tổn thương, tế bào kích hoạt những cơ chế sửa chữa nào?
+         </div>
+         <div class="answer-text">
+          Tế bào kích hoạt nhiều cơ chế sửa chữa: (1) Nucleotide Excision Repair (NER) - loại bỏ phần DNA bị hỏng; (2) Mismatch Repair (MMR); (3) Base Excision Repair (BER); (4) Homologous Recombination (HR); (5) Non-Homologous End Joining (NHEJ); (6) Translesion Synthesis (TLS). Các tế bào ung thư thường sử dụng những cơ chế này để chống lại tác dụng của cisplatin, dẫn đến kháng thuốc.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #ea580c;">
+         <div class="answer-title" style="color: #ea580c;">
+          16. Các con đường tín hiệu (signaling pathways) nào tham gia vào phản ứng với cisplatin?
+         </div>
+         <div class="answer-text">
+          Các đường tín hiệu chính: (1) p53 pathway - "bảo vệ gen", quyết định giữa sửa chữa hoặc chết tế bào; (2) ATM/ATR pathway - phát hiện tổn thương DNA; (3) Apoptosis pathway - bao gồm caspases và Bcl-2 family; (4) NF-κB pathway - kiểm soát viêm và sinh tồn tế bào; (5) PI3K/AKT pathway - kiểm soát sống sót tế bào; (6) MAPK pathway - tín hiệu tăng trưởng. Sự cân bằng giữa các đường này quyết định liệu tế bào có sống hay chết.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #ea580c;">
+         <div class="answer-title" style="color: #ea580c;">
+          17. Tại sao tế bào ung thư có thể chết sau khi bị tổn thương DNA?
+         </div>
+         <div class="answer-text">
+          Tế bào ung thư chết sau khi bị cisplatin vì: (1) Tổn thương DNA quá nặng không thể sửa chữa được; (2) Checkpoint kinases (ATM, ATR) kích hoạt p53; (3) p53 kích hoạt các gien apoptosis như BAX, PUMA, NOXA; (4) Những protein này mở các pore trên ty thể, giải phóng cytochrome c; (5) Cytochrome c kích hoạt caspase cascade; (6) Các caspase cắt các protein quan trọng; (7) Hạt nhân bị phân mảnh; (8) Tế bào bị chia nhỏ thành các apoptotic bodies. Quá trình này là "tự tử" được lập trình mà tế bào không thể thoát khỏi.
+         </div>
+        </div>
+       </div>
+      </div><!-- DRUG RESISTANCE -->
+      <div id="resistance" class="tab-content">
+       <div class="animate-in" style="animation-delay: 0.15s;">
+        <h2 class="font-heading text-2xl mb-4" style="color: #b91c1c;">Drug Resistance – Kháng thuốc</h2>
+        <div class="answer-box" style="border-left-color: #b91c1c;">
+         <div class="answer-title" style="color: #b91c1c;">
+          18. Cisplatin resistance là gì?
+         </div>
+         <div class="answer-text">
+          Cisplatin resistance (kháng cisplatin) là hiện tượng các tế bào ung thư trở nên kém nhạy cảm hoặc không còn nhạy cảm với tác dụng của cisplatin. Các tế bào này tiếp tục sinh trưởng và phân chia dù có sự hiện diện của thuốc. Đây là một vấn đề lâm sàng nghiêm trọng vì làm giảm hiệu quả điều trị và dẫn đến tỷ lệ sống của bệnh nhân thấp hơn.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #b91c1c;">
+         <div class="answer-title" style="color: #b91c1c;">
+          19. Những cơ chế nào khiến tế bào ung thư kháng cisplatin?
+         </div>
+         <div class="answer-text">
+          Các cơ chế kháng thuốc chính: (1) Giảm lượng thuốc vào tế bào - giảm biểu hiện transporter (OCT1, OCT2); (2) Tăng sản xuất glutathione và metallothionein - các phân tử liên kết cisplatin; (3) Tăng cơ chế sửa chữa DNA - đặc biệt là NER; (4) Tăng hoạt động apoptosis inhibitor (như Bcl-2); (5) Đột biến hoặc mất p53 - không kích hoạt apoptosis; (6) Tăng thải thuốc ra ngoài (efflux); (7) Thay đổi metabolic của tế bào.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #b91c1c;">
+         <div class="answer-title" style="color: #b91c1c;">
+          20. Vai trò của DNA repair mechanisms trong kháng thuốc là gì?
+         </div>
+         <div class="answer-text">
+          DNA repair mechanisms đóng vai trò quan trọng trong kháng thuốc: (1) Các tế bào có NER hiệu quả cao có thể loại bỏ adduct cisplatin; (2) Nếu DNA crosslink được sửa chữa trước khi tế bào phân chia, tế bào sẽ sống sót; (3) Những tế bào có mức độ XPA, XPC, ERCC1 cao - các thành phần NER - có khả năng kháng cisplatin cao hơn; (4) Một số tế bào kháng sử dụng translesion synthesis để vượt qua tổn thương mà không sửa chữa nó; (5) Do đó, ức chế DNA repair có thể khôi phục lại sự nhạy cảm với cisplatin.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #b91c1c;">
+         <div class="answer-title" style="color: #b91c1c;">
+          21. Các thay đổi trong vận chuyển thuốc vào/ra tế bào ảnh hưởng thế nào đến hiệu quả điều trị?
+         </div>
+         <div class="answer-text">
+          Thay đổi vận chuyển thuốc rất quan trọng: (1) Nếu cisplatin không thể vào tế bào (downregulation of OCT1/2), tế bào sẽ kháng thuốc; (2) Nếu tế bào tăng biểu hiện các pump chủ động loại bỏ thuốc (như ATP7A, ATP7B), hàm lượng cisplatin trong tế bào sẽ thấp hơn; (3) Hàm lượng thuốc trong tế bào thấp hơn → ít liên kết DNA hơn → ít apoptosis hơn → điều trị kém hiệu quả hơn; (4) Những bệnh nhân có mức độ influx transporter cao thường đáp ứng tốt hơn với cisplatin.
+         </div>
+        </div>
+       </div>
+      </div><!-- SIDE EFFECTS -->
+      <div id="sideeffects" class="tab-content">
+       <div class="animate-in" style="animation-delay: 0.15s;">
+        <h2 class="font-heading text-2xl mb-4" style="color: #ca8a04;">Side Effects – Tác dụng phụ</h2>
+        <div class="answer-box" style="border-left-color: #ca8a04;">
+         <div class="answer-title" style="color: #ca8a04;">
+          22. Những tác dụng phụ chính của cisplatin là gì?
+         </div>
+         <div class="answer-text">
+          Các tác dụng phụ chính: (1) Nephrotoxicity (độc tính với thận) - suy thận cấp; (2) Neurotoxicity (độc tính với thần kinh) - tê tay chân, neuropathy; (3) Ototoxicity (độc với tai) - giảm thính lực, ù tai; (4) Myelosuppression - giảm số tế bào huyết cầu; (5) Buồn nôn và nôn; (6) Mụn (myelosuppression); (7) Tình trạng không gây ác tính nhưng có thể trở thành vĩnh viễn; (8) Anemia (thiếu máu); (9) Thrombocytopenia (giảm tiểu cầu); (10) Electrolyte imbalance - mất cân bằng chất điện giải.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #ca8a04;">
+         <div class="answer-title" style="color: #ca8a04;">
+          23. Tại sao cisplatin có thể gây nephrotoxicity (độc tính với thận)?
+         </div>
+         <div class="answer-text">
+          Cisplatin gây độc tính với thận vì: (1) Cisplatin được tích lũy trong các tế bào ống thận (renal tubule cells), đặc biệt là ở vùng proximal convoluted tubule; (2) Nó tạo các tổn thương DNA trong những tế bào này; (3) Nó tạo ra Reactive Oxygen Species (ROS) - gây stress oxi hóa; (4) Nó gây viêm (dẫn đến apoptosis của tế bào ống thận); (5) Tế bào chết dẫn đến giảm chức năng thận; (6) Cisplatin cũng liên kết với các protein thận; (7) Để giảm thiểu, bệnh nhân cần uống nhiều nước để làm loãng nước tiểu và hydration tĩnh mạch.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #ca8a04;">
+         <div class="answer-title" style="color: #ca8a04;">
+          24. Những tác dụng phụ khác như neurotoxicity hoặc hearing loss xảy ra như thế nào?
+         </div>
+         <div class="answer-text">
+          Neurotoxicity xảy ra vì: (1) Cisplatin tích lũy trong các tế bào thần kinh ngoại vi; (2) Nó gây tổn thương DNA và stress oxi hóa; (3) Nó có thể gây viêm những sợi thần kinh; (4) Kết quả là peripheral neuropathy (tê tay chân, tổn thương thần kinh ngoại vi). Hearing loss xảy ra vì: (1) Cisplatin gây độc tính cho tế bào lông trong tai trong (hair cells); (2) Đặc biệt ảnh hưởng đến tần số cao; (3) Các tế bào lông này chứa các mitochondria có năng lượng cao và nhạy cảm với ROS; (4) Tế bào chết dẫn đến mất thính lực vĩnh viễn và ù tai.
+         </div>
+        </div>
+       </div>
+      </div><!-- FUTURE & IMPROVEMENTS -->
+      <div id="future" class="tab-content">
+       <div class="animate-in" style="animation-delay: 0.15s;">
+        <h2 class="font-heading text-2xl mb-4" style="color: #2563eb;">Improvements &amp; Future Research – Hướng nghiên cứu mới</h2>
+        <div class="answer-box" style="border-left-color: #2563eb;">
+         <div class="answer-title" style="color: #2563eb;">
+          25. Những thuốc platinum nào được phát triển dựa trên cisplatin?
+         </div>
+         <div class="answer-text">
+          Các thuốc platinum thế hệ thứ hai và thứ ba: (1) Carboplatin - ít độc tính, tiện lợi hơn, dễ tiêu hành; (2) Oxaliplatin - hoạt động trên một số ung thư khác nhau, đặc biệt là ung thư đại tràng; (3) Nedaplatin - phát triển ở Nhật Bản; (4) Loxoplatin; (5) Heptaplatin; (6) Ormaplatin. Những thuốc này được phát triển để giảm độc tính hoặc tăng hiệu quả chống lại các loại ung thư khác nhau.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #2563eb;">
+         <div class="answer-title" style="color: #2563eb;">
+          26. Carboplatin và oxaliplatin khác cisplatin như thế nào?
+         </div>
+         <div class="answer-text">
+          <strong>Carboplatin:</strong> (1) Có một ligand cyclobutane dicarboxylate (CBDCA) thay vì chloride; (2) Ít độc tính hơn cisplatin, đặc biệt là nephrotoxicity; (3) Thường gây myelosuppression nhiều hơn; (4) Dễ quản lý hơn trong lâm sàng; (5) Được sử dụng rộng rãi như một thuốc thay thế cisplatin. <strong>Oxaliplatin:</strong> (1) Có một ligand oxalate thay vì chloride; (2) Hoạt động trên các ung thư mà cisplatin không hiệu quả, như ung thư đại tràng; (3) Gây neuropathy hơn cisplatin (tuy nhiên thường là tạm thời); (4) Ít nephrotoxic hơn; (5) Được kết hợp với 5-FU và leucovorin trong phác đồ FOLFOX.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #2563eb;">
+         <div class="answer-title" style="color: #2563eb;">
+          27. Các chiến lược nào được nghiên cứu để giảm độc tính của cisplatin?
+         </div>
+         <div class="answer-text">
+          Các chiến lược giảm độc tính: (1) Sử dụng agents chống oxi hóa (như amifostine); (2) Công nghệ nano - bọc cisplatin trong nanoparticles để giảm độc tính; (3) Liposome - sử dụng liposome để chuyên chở cisplatin; (4) Targeted delivery - gửi thuốc trực tiếp đến tế bào ung thư; (5) Liệu pháp kết hợp - kết hợp với các thuốc khác để giảm liều cisplatin cần thiết; (6) Thuốc khác có cấu trúc tương tự nhưng độc tính thấp hơn; (7) Hydration và supportive care tốt hơn.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #2563eb;">
+         <div class="answer-title" style="color: #2563eb;">
+          28. Tại sao liệu pháp kết hợp (combination therapy) thường được sử dụng với cisplatin?
+         </div>
+         <div class="answer-text">
+          Liệu pháp kết hợp được sử dụng vì: (1) Synergy - cisplatin hoạt động trên DNA, các thuốc khác có thể tăng cường hiệu quả; (2) Giảm kháng thuốc - sử dụng nhiều cơ chế khác nhau làm giảm khả năng phát triển kháng; (3) Giảm liều - có thể sử dụng liều cisplatin thấp hơn khi kết hợp với thuốc khác, giảm độc tính; (4) Phổ rộng hơn - có thể tấn công ung thư từ nhiều góc độ; (5) Hiệu quả cao hơn - tỷ lệ đáp ứng tốt hơn; (6) Ví dụ: Cisplatin + 5-FU + leucovorin cho ung thư dạ dày; Cisplatin + gemcitabine cho ung thư phổi; Cisplatin + paclitaxel cho ung thư buồng trứng.
+         </div>
+        </div>
+       </div>
+      </div><!-- DISCUSSION -->
+      <div id="discussion" class="tab-content">
+       <div class="animate-in" style="animation-delay: 0.15s;">
+        <h2 class="font-heading text-2xl mb-4" style="color: #0891b2;">Discussion Questions – Câu hỏi thảo luận</h2>
+        <div class="answer-box" style="border-left-color: #0891b2;">
+         <div class="answer-title" style="color: #0891b2;">
+          29. Theo bạn, ưu điểm lớn nhất của cisplatin trong điều trị ung thư là gì?
+         </div>
+         <div class="answer-text">
+          <strong>Gợi ý trả lời:</strong> Ưu điểm lớn nhất có thể là: (1) <strong>Hiệu quả cao</strong> - nó có tỷ lệ đáp ứng rất cao, đặc biệt là ung thư tinh hoàn (90% tỷ lệ chữa khỏi); (2) <strong>Phổ rộng</strong> - nó hoạt động trên nhiều loại ung thư khác nhau; (3) <strong>Cơ chế rõ ràng</strong> - chúng ta hiểu rõ cách nó hoạt động giúp phát triển các thuốc tốt hơn; (4) <strong>Không phụ thuộc vào đột biến</strong> - hoạt động trên cả tế bào có hay không có những đột biến cụ thể; (5) <strong>Mô phỏng khác</strong> - dẫn đến sự phát triển của các thuốc platinum khác tốt hơn.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #0891b2;">
+         <div class="answer-title" style="color: #0891b2;">
+          30. Những hạn chế chính của cisplatin là gì?
+         </div>
+         <div class="answer-text">
+          <strong>Gợi ý trả lời:</strong> Những hạn chế chính: (1) <strong>Độc tính cao</strong> - gây tổn thương thận, thần kinh, tai và máu; (2) <strong>Kháng thuốc</strong> - các tế bào ung thư phát triển kháng tính; (3) <strong>Cơ chế không chọn lọc</strong> - nó tấn công cả tế bào khỏe mạnh và ung thư, gây tác dụng phụ; (4) <strong>Khó quản lý</strong> - cần phải hydration tĩnh mạch, theo dõi chặt chẽ; (5) <strong>Không hiệu quả trên một số ung thư</strong> - một số loại ung thư kháng nó từ đầu; (6) <strong>Chi phí cao</strong> - điều trị đắt; (7) <strong>Không phải là phương pháp chữa khỏi</strong> - thường chỉ kéo dài sống sót.
+         </div>
+        </div>
+        <div class="answer-box" style="border-left-color: #0891b2;">
+         <div class="answer-title" style="color: #0891b2;">
+          31. Bạn nghĩ hướng nghiên cứu nào có thể cải thiện hiệu quả của cisplatin trong tương lai?
+         </div>
+         <div class="answer-text">
+          <strong>Gợi ý trả lời:</strong> Những hướng tương lai hứa hẹn: (1) <strong>Targeted delivery</strong> - sử dụng nanoparticles hoặc antibody để gửi cisplatin trực tiếp tới tế bào ung thư, giảm độc tính; (2) <strong>Immunotherapy kết hợp</strong> - kết hợp cisplatin với checkpoint inhibitors (như PD-1 inhibitors) để tăng cường miễn dịch; (3) <strong>Chẩn đoán trước</strong> - xác định bệnh nhân nào sẽ đáp ứng tốt với cisplatin để tránh điều trị không cần thiết; (4) <strong>Ức chế kháng thuốc</strong> - kết hợp với các drug inhibitor kháng DNA repair; (5) <strong>Đột biến sinh học</strong> - phát triển các phiên bản tổng hợp hoặc tự nhiên của cisplatin tốt hơn; (6) <strong>Liệu pháp gen</strong> - sử dụng liệu pháp gen để làm cho tế bào nhạy cảm hơn với cisplatin.
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main><button id="scroll-top" class="scroll-top-btn" style="background-color: #0f766e; color: white;" aria-label="Lên đầu trang"> <i data-lucide="chevron-up" style="width:20px;height:20px;"></i> </button>
+  </div>
+  <script>
+    // ========== TAB FUNCTIONALITY ==========
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.dataset.tab;
+        
+        // Remove active from all tabs
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        
+        // Add active to clicked tab
+        btn.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+        
+        // Scroll to top of content
+        document.getElementById('app-wrapper').scrollTo({ top: document.querySelector('header').offsetHeight + 100, behavior: 'smooth' });
+      });
+    });
+
+    // ========== SCROLL TO TOP ==========
+    const scrollBtn = document.getElementById('scroll-top');
+    const appWrapper = document.getElementById('app-wrapper');
+    appWrapper.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('visible', appWrapper.scrollTop > 400);
+    });
+    scrollBtn.addEventListener('click', () => {
+      appWrapper.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ========== ELEMENT SDK ==========
+    const defaultConfig = {
+      main_title: 'Hướng dẫn trả lời Cisplatin',
+      group_name: 'Nhóm 2',
+      background_color: '#f8fafb',
+      surface_color: '#ffffff',
+      text_color: '#1e293b',
+      primary_color: '#0f766e',
+      secondary_color: '#64748b',
+      font_family: 'DM Serif Display',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const bg = config.background_color || defaultConfig.background_color;
+      const text = config.text_color || defaultConfig.text_color;
+      const primary = config.primary_color || defaultConfig.primary_color;
+      const font = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.getElementById('app-wrapper').style.backgroundColor = bg;
+
+      const titleEl = document.getElementById('main-title');
+      titleEl.textContent = config.main_title || defaultConfig.main_title;
+      titleEl.style.color = text;
+      titleEl.style.fontFamily = `${font}, Georgia, serif`;
+      titleEl.style.fontSize = `${baseSize * 1.75}px`;
+
+      const groupEl = document.getElementById('group-label');
+      groupEl.textContent = config.group_name || defaultConfig.group_name;
+      groupEl.style.color = primary;
+
+      document.getElementById('icon-box').style.backgroundColor = primary;
+      scrollBtn.style.backgroundColor = primary;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => { applyConfig(config); },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (v) => { config.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['group_name', config.group_name || defaultConfig.group_name]
+        ])
+      });
+    }
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dc1b9b1f0cb81ce',t:'MTc3MzQ3NTAyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
